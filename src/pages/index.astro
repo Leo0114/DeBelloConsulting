@@ -1,11 +1,34 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import ArtificialIntelligence from "@/components/sections/ArtificialIntelligence.astro";
+import Consulting from "@/components/sections/Consulting.astro";
+import Contact from "@/components/sections/Contact.astro";
+import Faq from "@/components/sections/Faq.astro";
+import Fit from "@/components/sections/Fit.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Method from "@/components/sections/Method.astro";
+import StartingPoint from "@/components/sections/StartingPoint.astro";
+import StructuredData from "@/components/seo/StructuredData.astro";
+import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout>
-	<Welcome />
+  <StructuredData slot="head" />
+  <Header />
+  <main id="contenido" tabindex="-1" class="outline-none">
+    <Hero />
+    <StartingPoint />
+    <Consulting />
+    <ArtificialIntelligence />
+    <Method />
+    <Fit />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
 </Layout>
+
+<script>
+  import "@/scripts/smooth-scroll";
+</script>

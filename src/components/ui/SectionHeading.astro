@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+}
+
+const { id, title, lead } = Astro.props;
+---
+
+<div class="max-w-3xl">
+  <h2 id={id} class="font-wide text-title">{title}</h2>
+  {lead && <p class="mt-6 max-w-[58ch] text-lead">{lead}</p>}
+</div>

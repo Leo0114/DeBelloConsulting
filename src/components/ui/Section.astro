@@ -1,0 +1,24 @@
+---
+interface Props {
+  id?: string;
+  labelledby: string;
+  tone: "foam" | "celadon" | "ink" | "ember";
+  /** La sección se queda atrás mientras la siguiente la cubre. */
+  handoff?: boolean;
+}
+
+const { id, labelledby, tone, handoff = false } = Astro.props;
+
+const tones: Record<Props["tone"], string> = {
+  foam: "bg-foam text-ink",
+  celadon: "bg-celadon text-ink",
+  ink: "bg-ink text-foam",
+  ember: "bg-ember text-ink",
+};
+---
+
+<section id={id} aria-labelledby={labelledby} class="relative">
+  <div class:list={[tones[tone], { handoff }]}>
+    <slot />
+  </div>
+</section>

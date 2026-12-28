@@ -1,0 +1,36 @@
+---
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { sectionIds } from "@/config/site";
+import { methodSteps } from "@/data/method";
+---
+
+<Section id={sectionIds.method} labelledby="method-title" tone="foam">
+  <div class="shell section-space grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <SectionHeading
+        id="method-title"
+        title="Cuatro pasos, con algo concreto al final de cada uno"
+      />
+    </div>
+
+    <ol class="space-y-14 md:space-y-20">
+      {
+        methodSteps.map(({ name, description, outcome }, index) => (
+          <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[6rem_1fr]">
+            <span class="font-wide text-title leading-none text-ember" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3 class="font-wide text-subtitle">{name}</h3>
+              <p class="mt-3 max-w-[54ch] leading-relaxed text-ink-soft">{description}</p>
+              <p class="mt-4 max-w-[54ch] leading-relaxed">
+                <span class="font-semibold">Al terminar tiene:</span> {outcome}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Section>

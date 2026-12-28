@@ -1,0 +1,42 @@
+---
+import { getImage } from "astro:assets";
+import { SEO } from "astro-seo";
+import horizon from "@/assets/images/placeholder.avif";
+import { site } from "@/config/site";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = await getImage({
+  src: horizon,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  position: "top",
+  format: "jpg",
+});
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+---
+
+<SEO
+  title={title}
+  description={description}
+  canonical={canonical}
+  noindex={noindex}
+  openGraph={{
+    basic: { title, type: "website", image: ogImageUrl, url: canonical },
+    optional: { description, siteName: site.name, locale: site.ogLocale },
+    image: {
+      alt: "Atardecer sobre el mar con el horizonte despejado",
+      width: 1200,
+      height: 630,
+    },
+  }}
+  twitter={{ card: "summary_large_image", title, description, image: ogImageUrl }}
+/>

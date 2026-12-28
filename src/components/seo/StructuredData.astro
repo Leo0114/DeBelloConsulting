@@ -1,0 +1,54 @@
+---
+import { site } from "@/config/site";
+import { consultingServices } from "@/data/consulting";
+import { aiUseCases } from "@/data/ai";
+import { faqItems } from "@/data/faq";
+
+const home = new URL("/", Astro.site).href;
+const organizationId = `${home}#organizacion`;
+
+const toOffer = (name: string, description: string) => ({
+  "@type": "Offer",
+  itemOffered: { "@type": "Service", name, description },
+});
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: site.name,
+      url: home,
+      description: site.description,
+      areaServed: { "@type": "Place", name: site.areaServed },
+      knowsLanguage: "es",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios",
+        itemListElement: [
+          ...consultingServices.map((s) => toOffer(s.name, s.summary)),
+          ...aiUseCases.map((u) => toOffer(u.name, u.description)),
+        ],
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      url: home,
+      inLanguage: site.lang,
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqItems.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />

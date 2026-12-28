@@ -1,0 +1,31 @@
+---
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { goodFit, poorFit } from "@/data/fit";
+
+const groups = [
+  { title: "Tiene sentido hablar si", items: goodFit, class: "bg-celadon" },
+  { title: "No somos la opción correcta si", items: poorFit, class: "bg-ink text-foam" },
+];
+---
+
+<Section labelledby="fit-title" tone="foam">
+  <div class="shell pb-20 md:pb-28 lg:pb-36">
+    <SectionHeading id="fit-title" title="Mejor saberlo antes de la primera llamada" />
+
+    <div class="mt-12 grid overflow-clip rounded-xl md:mt-16 md:grid-cols-2">
+      {
+        groups.map(({ title, items, class: tone }) => (
+          <div class:list={["p-7 md:p-10 lg:p-14", tone]}>
+            <h3 class="font-wide text-subtitle">{title}</h3>
+            <ul class="mt-8 space-y-6">
+              {items.map((item) => (
+                <li class="max-w-[42ch] text-lead">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Section>

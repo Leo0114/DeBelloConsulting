@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import horizon from "@/assets/images/placeholder.avif";
+import LoginForm from "@/components/islands/LoginForm";
+import Wordmark from "@/components/ui/Wordmark.astro";
+import { contactLink } from "@/data/navigation";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Iniciar sesión | De Bello Consulting"
+  description="Acceso para clientes de De Bello Consulting."
+  noindex
+>
+  <div class="grid min-h-svh lg:grid-cols-2">
+    <main id="contenido" tabindex="-1" class="shell flex flex-col py-6 outline-none">
+      <Wordmark />
+      <div class="my-auto w-full max-w-md py-14">
+        <h1 class="font-wide text-title">Iniciar sesión</h1>
+        <p class="mt-4 mb-10 text-ink-soft">
+          Acceso para clientes. Si aún no trabaja con nosotros,{" "}
+          <a href={contactLink.href} class="font-semibold text-ink underline underline-offset-4">
+            solicite un diagnóstico</a>.
+        </p>
+        <LoginForm client:load />
+      </div>
+    </main>
+
+    <Image
+      src={horizon}
+      alt=""
+      widths={[960, 1280]}
+      sizes="(min-width: 64rem) 50vw, 1px"
+      quality={80}
+      class="hidden h-full max-h-svh w-full object-cover object-[41%_50%] lg:block"
+    />
+  </div>
+</Layout>

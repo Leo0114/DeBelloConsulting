@@ -1,0 +1,28 @@
+---
+import ContactForm from "@/components/islands/ContactForm";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { sectionIds } from "@/config/site";
+
+const useful = [
+  "A qué se dedica la empresa y en qué país opera.",
+  "Qué quiere resolver y desde cuándo ocurre.",
+  "Qué ha intentado hasta ahora.",
+];
+---
+
+<Section id={sectionIds.contact} labelledby="contact-title" tone="ember">
+  <div class="shell section-space grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+    <div>
+      <SectionHeading id="contact-title" title="Cuéntenos qué quiere resolver" />
+      <p class="mt-8 text-lead font-semibold">Ayuda mucho que nos diga:</p>
+      <ul class="mt-4 list-disc space-y-3 pl-5 text-lead">
+        {useful.map((item) => <li class="pl-1">{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="rounded-xl bg-foam p-6 md:p-10">
+      <ContactForm client:visible />
+    </div>
+  </div>
+</Section>

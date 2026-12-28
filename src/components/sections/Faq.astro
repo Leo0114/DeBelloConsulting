@@ -1,0 +1,73 @@
+---
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { sectionIds } from "@/config/site";
+import { faqItems } from "@/data/faq";
+---
+
+<Section id={sectionIds.faq} labelledby="faq-title" tone="celadon" handoff>
+  <div class="shell section-space">
+    <SectionHeading id="faq-title" title="Preguntas frecuentes" />
+
+    <div class="mt-10 max-w-4xl md:mt-14">
+      {
+        faqItems.map(({ question, answer }) => (
+          <details name="faq" class="faq border-b border-ink/25 last:border-b-0">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lead font-semibold">
+              <h3>{question}</h3>
+              <svg
+                viewBox="0 0 20 20"
+                class="faq-icon mt-1 size-5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M3 10h14M10 3v14" />
+              </svg>
+            </summary>
+            <p class="max-w-[66ch] pb-8 leading-relaxed">{answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<style>
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    transition: transform 300ms var(--ease-out-expo);
+  }
+
+  .faq[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 300ms var(--ease-out-expo),
+      content-visibility 300ms allow-discrete;
+  }
+
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-icon,
+    .faq::details-content {
+      transition: none;
+    }
+  }
+</style>

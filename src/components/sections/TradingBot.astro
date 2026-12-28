@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import candles from "@/assets/images/charts.avif";
+import TopicLink from "@/components/islands/TopicLink";
+import { sectionIds } from "@/config/site";
+import { tradingBotTraits } from "@/data/ai";
+---
+
+<article
+  id={sectionIds.tradingBot}
+  aria-labelledby="bot-title"
+  class="relative overflow-clip bg-[#121d1f]"
+>
+  <Image
+    src={candles}
+    alt=""
+    widths={[640, 960, 1440, 1920]}
+    sizes="(min-width: 64rem) 58vw, 100vw"
+    quality={65}
+    class="bot-image h-80 w-full object-cover object-[50%_48%] md:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[58%]"
+  />
+
+  <div class="shell relative pt-4 pb-20 md:pb-28 lg:py-32">
+    <div class="lg:w-[46%]">
+      <h3 id="bot-title" class="font-wide text-title">
+        Un bot de trading que sigue reglas, no corazonadas
+      </h3>
+      <p class="mt-6 max-w-[48ch] text-lead text-celadon">
+        Aplicamos la misma disciplina de control a los mercados: una estrategia definida, ejecutada
+        sin impulsos y siempre revisable.
+      </p>
+
+      <dl class="mt-10 space-y-5">
+        {
+          tradingBotTraits.map(({ name, description }) => (
+            <div>
+              <dt class="font-semibold">{name}</dt>
+              <dd class="mt-1 text-celadon">{description}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <TopicLink client:visible topic="bot" variant="outline" className="mt-10">
+        Pedir información del bot
+      </TopicLink>
+
+      <p class="mt-8 max-w-[56ch] text-sm leading-relaxed text-celadon">
+        Operar en los mercados financieros implica riesgo de perder parte o todo el capital. El bot
+        no garantiza ganancias y esta información no es asesoría de inversión.
+      </p>
+    </div>
+  </div>
+</article>
+
+<style>
+  /* Funde la foto con el fondo por el lado donde se une al texto. */
+  .bot-image {
+    mask-image: linear-gradient(to top, transparent, #000 45%);
+  }
+
+  @media (width >= 64rem) {
+    .bot-image {
+      mask-image: linear-gradient(to right, transparent, #000 40%);
+    }
+  }
+</style>

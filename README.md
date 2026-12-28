@@ -1,46 +1,27 @@
-# Astro Starter Kit: Basics
+# De Bello Consulting
 
-```sh
-npm create astro@latest -- --template basics
-```
+Landing en Astro, React y Tailwind CSS.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Comando | Acción |
+| --- | --- |
+| `npm run dev` | Servidor local en `localhost:4321` |
+| `npm run check` | Revisión de tipos |
+| `npm run build` | Build de producción en `dist/` |
 
-## 🚀 Project Structure
+## Estructura
 
-Inside of your Astro project, you'll see the following folders and files:
+- `src/data`: textos y contenido.
+- `src/config/site.ts`: nombre, SEO e ids de sección.
+- `src/components/sections`: secciones de la landing.
+- `src/components/islands`: componentes React con interacción.
+- `src/components/ui`: piezas reutilizables.
+- `src/schemas`: validación con Zod. `src/stores`: estado con Zustand.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Dominio
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+`SITE_URL` define el dominio para canonical, sitemap y Open Graph. En Netlify se usa `URL` si no está definida.
 
-## 🧞 Commands
+## Pendiente
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Formulario:** conectar el envío en `onSubmit` de `ContactForm.tsx`.
+- **Better Auth** (instalado, sin configurar): crear `src/lib/auth.ts`, `src/lib/auth-client.ts` (`better-auth/react`), `src/middleware.ts` y la ruta `src/pages/api/auth/[...all].ts` con `prerender = false`. Requiere `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` y normalmente una base de datos. Las páginas privadas también deben llevar `prerender = false`.

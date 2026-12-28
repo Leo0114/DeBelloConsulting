@@ -1,0 +1,20 @@
+---
+import StartingPointPicker from "@/components/islands/StartingPointPicker";
+import Section from "@/components/ui/Section.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { sectionIds } from "@/config/site";
+import { startingPoints } from "@/data/starting-points";
+---
+
+<Section id={sectionIds.start} labelledby="start-title" tone="foam">
+  <div class="shell section-space">
+    <SectionHeading
+      id="start-title"
+      title="¿Qué le está pasando a su empresa?"
+      lead="Elija la situación que más se parece a la suya y vea por dónde empezaríamos."
+    />
+    <div class="mt-12 md:mt-16">
+      <StartingPointPicker client:visible points={startingPoints} />
+    </div>
+  </div>
+</Section>

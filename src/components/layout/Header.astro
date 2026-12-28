@@ -1,0 +1,56 @@
+---
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import Wordmark from "@/components/ui/Wordmark.astro";
+import { contactLink, loginLink, mainNav } from "@/data/navigation";
+import MobileMenu from "./MobileMenu.astro";
+---
+
+<header
+  data-header
+  class="group fixed inset-x-0 top-0 z-40 text-ink transition-colors duration-300 data-scrolled:bg-foam"
+>
+  <div class="shell flex h-18 items-center justify-between gap-4">
+    <Wordmark />
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex gap-[clamp(1rem,2vw,2rem)] text-[0.9375rem] font-medium whitespace-nowrap">
+        {
+          mainNav.map(({ label, href }) => (
+            <li>
+              <a href={href} class="py-2 decoration-2 underline-offset-6 hover:underline">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-[clamp(1rem,2vw,1.5rem)] whitespace-nowrap lg:flex">
+      <a
+        href={loginLink.href}
+        class="py-2 text-[0.9375rem] font-medium decoration-2 underline-offset-6 hover:underline"
+      >
+        {loginLink.label}
+      </a>
+      <ButtonLink href={contactLink.href} variant="dark">
+        {contactLink.label}
+      </ButtonLink>
+    </div>
+
+    <MobileMenu />
+  </div>
+</header>
+
+<div data-header-sentinel class="absolute top-0 h-6 w-px" aria-hidden="true"></div>
+
+<script>
+  const header = document.querySelector("[data-header]");
+  const sentinel = document.querySelector("[data-header-sentinel]");
+
+  if (header && sentinel) {
+    new IntersectionObserver(([entry]) => {
+      header.toggleAttribute("data-scrolled", !entry.isIntersecting);
+    }).observe(sentinel);
+  }
+</script>

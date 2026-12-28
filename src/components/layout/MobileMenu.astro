@@ -1,0 +1,87 @@
+---
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import { contactLink, loginLink, mainNav } from "@/data/navigation";
+
+const menuId = "menu-principal";
+---
+
+<button
+  type="button"
+  popovertarget={menuId}
+  class="-mr-3 min-h-11 px-3 text-base font-semibold lg:hidden"
+>
+  Menú
+</button>
+
+<div
+  id={menuId}
+  popover
+  data-mobile-menu
+  data-lenis-prevent
+  class="menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink text-foam lg:hidden"
+>
+  <div class="shell flex min-h-full flex-col pb-8">
+    <div class="flex h-18 items-center justify-end">
+      <button
+        type="button"
+        popovertarget={menuId}
+        popovertargetaction="hide"
+        class="-mr-3 min-h-11 px-3 text-base font-semibold"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <nav aria-label="Menú móvil" class="mt-8">
+      <ul class="space-y-2">
+        {
+          mainNav.map(({ label, href }) => (
+            <li>
+              <a href={href} class="font-wide block py-3 text-subtitle">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-auto grid gap-3 pt-10">
+      <ButtonLink href={contactLink.href}>{contactLink.label}</ButtonLink>
+      <ButtonLink href={loginLink.href} variant="outline">{loginLink.label}</ButtonLink>
+    </div>
+  </div>
+</div>
+
+<style>
+  .menu {
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  .menu:popover-open {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) menu.hidePopover();
+  });
+
+  // Al pasar a escritorio el menú deja de existir: no debe quedar abierto.
+  window.matchMedia("(width >= 64rem)").addEventListener("change", (event) => {
+    if (event.matches) menu?.hidePopover();
+  });
+</script>

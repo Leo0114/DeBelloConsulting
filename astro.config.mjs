@@ -1,52 +1,27 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
+import netlify from "@astrojs/netlify";
+import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import robotsTxt from "astro-robots-txt";
 
-import tailwindcss from '@tailwindcss/vite';
-
-import react from '@astrojs/react';
-
-import netlify from '@astrojs/netlify';
-
-import sitemap from '@astrojs/sitemap';
-
-import robotsTxt from 'astro-robots-txt';
-
-import icon from 'astro-icon';
-
+// El dominio alimenta canonical, sitemap, robots y Open Graph.
+// Netlify define URL en cada build; SITE_URL permite fijarlo a mano.
+const site = process.env.SITE_URL ?? process.env.URL ?? "http://localhost:4321";
 
 export default defineConfig({
-  site: 'https://basic.com',
-  output: "server",
-  adapter: netlify({
-    imageCDN: false,
-  }),
-
+  site,
+  // Las páginas se sirven estáticas. Cuando llegue Better Auth, su ruta
+  // /api/auth/[...all] usará `export const prerender = false`.
+  output: "static",
+  adapter: netlify({ imageCDN: false }),
   integrations: [
     react(),
-    icon(),
     robotsTxt(),
-    sitemap({
-      i18n: {
-        defaultLocale: "es",
-        locales: {
-          es: "es-MX",
-          en: "en-US",
-        },
-      },
-    }),
+    sitemap({ filter: (page) => !page.includes("/login") }),
   ],
-
-
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
-
-  i18n: {
-    defaultLocale: "es",
-    locales: ["es", "en"],
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
-
 });

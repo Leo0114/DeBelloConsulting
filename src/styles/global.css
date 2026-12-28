@@ -1,13 +1,125 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:where(.dark,.dark *));
+@theme {
+  /* Paleta tomada de las fotos: pantalla de velas (tinta, celadón) y atardecer (brasa). */
+  --color-ink: #0f2a2b;
+  --color-ink-raised: #18393a;
+  --color-ink-soft: #3a5354;
+  --color-celadon: #c9dad4;
+  --color-foam: #f3f6f4;
+  --color-ember: #f2711c;
+  --color-ember-bright: #ff8636;
+  --color-line: #b4c6c0;
+  --color-danger: #a3260f;
 
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
 
-@theme inline {
-    --color-primary: #013383;
-    --color-secondary: #233060;
-    --color-accent: #fab702;
+  --text-display: clamp(2.375rem, 1.35rem + 4.3vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.025em;
+  --text-subtitle: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-subtitle--line-height: 1.18;
+  --text-subtitle--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.07rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
-    
 
+@layer base {
+  html {
+    background: var(--color-foam);
+    color: var(--color-ink);
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ink);
+  }
+}
+
+/* La voz de los titulares: Archivo en su ancho expandido. */
+@utility font-wide {
+  font-stretch: 118%;
+  font-weight: 620;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: clamp(2.5rem, 4.5vw, 4rem);
+  }
+}
+
+@utility section-space {
+  padding-block: 5rem;
+
+  @media (width >= 48rem) {
+    padding-block: 7rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-block: 9rem;
+  }
+}
+
+/*
+ * Relevo entre secciones: la que sale se queda atrás mientras la siguiente
+ * la cubre. Va por scroll del compositor, sin JavaScript. El ancla vive en el
+ * contenedor, que no se transforma, para que los enlaces lleguen exactos.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .handoff {
+      animation: handoff linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes handoff {
+  to {
+    transform: translateY(30svh);
+  }
+}
