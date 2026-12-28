@@ -1,12 +1,14 @@
 ---
 import StartingPointPicker from "@/components/islands/StartingPointPicker";
+import Relief from "@/components/decor/Relief.astro";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { sectionIds } from "@/config/site";
 import { startingPoints } from "@/data/starting-points";
 ---
 
-<Section id={sectionIds.start} labelledby="start-title" tone="foam">
+<Section id={sectionIds.start} labelledby="start-title" tone="foam" swell={2}>
+  <Relief slot="backdrop" seed={3} class="h-[70%]" />
   <div class="shell section-space">
     <SectionHeading
       id="start-title"

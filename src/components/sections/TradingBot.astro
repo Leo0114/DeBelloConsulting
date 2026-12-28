@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import candles from "@/assets/images/charts.avif";
+import Icon from "@/components/ui/Icon";
+import IconTile from "@/components/ui/IconTile";
 import TopicLink from "@/components/islands/TopicLink";
 import { sectionIds } from "@/config/site";
 import { tradingBotTraits } from "@/data/ai";
@@ -32,22 +34,26 @@ import { tradingBotTraits } from "@/data/ai";
 
       <dl class="mt-10 space-y-5">
         {
-          tradingBotTraits.map(({ name, description }) => (
-            <div>
-              <dt class="font-semibold">{name}</dt>
-              <dd class="mt-1 text-celadon">{description}</dd>
+          tradingBotTraits.map(({ icon, name, description }) => (
+            <div class="grid grid-cols-[auto_1fr] items-center gap-x-5">
+              <dt class="contents font-semibold">
+                <IconTile name={icon} tone="dark" className="row-span-2" />
+                <span class="self-end">{name}</span>
+              </dt>
+              <dd class="mt-1 self-start text-celadon">{description}</dd>
             </div>
           ))
         }
       </dl>
 
       <TopicLink client:visible topic="bot" variant="outline" className="mt-10">
-        Pedir información del bot
+        <Icon name="message" />Pedir información del bot
       </TopicLink>
 
-      <p class="mt-8 max-w-[56ch] text-sm leading-relaxed text-celadon">
-        Operar en los mercados financieros implica riesgo de perder parte o todo el capital. El bot
-        no garantiza ganancias y esta información no es asesoría de inversión.
+      <p class="mt-8 flex max-w-[60ch] gap-3 text-sm leading-relaxed text-celadon">
+        <Icon name="alert" className="mt-0.5 size-5 text-ember-bright" />
+        <span>Operar en los mercados financieros implica riesgo de perder parte o todo el capital. El bot
+        no garantiza ganancias y esta información no es asesoría de inversión.</span>
       </p>
     </div>
   </div>

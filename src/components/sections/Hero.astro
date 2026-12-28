@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import horizon from "@/assets/images/placeholder.avif";
+import Icon from "@/components/ui/Icon";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import { sectionHref } from "@/config/site";
 import { contactLink } from "@/data/navigation";
@@ -27,14 +28,18 @@ import { contactLink } from "@/data/navigation";
       </h1>
     </div>
 
-    <div class="shell relative pt-8 pb-12 text-foam md:pt-10">
+    <div class="shell relative pt-8 pb-32 text-foam md:pt-10">
       <p class="max-w-[46ch] text-lead font-medium">
         Auditamos su empresa, ordenamos lo que la frena y aplicamos inteligencia artificial solo
         donde da resultado.
       </p>
       <div class="mt-8 flex flex-col gap-3 md:flex-row">
-        <ButtonLink href={contactLink.href}>{contactLink.label}</ButtonLink>
-        <ButtonLink href={sectionHref("start")} variant="outline">Ver por dónde empezar</ButtonLink>
+        <ButtonLink href={contactLink.href}>
+          <Icon name={contactLink.icon} />{contactLink.label}
+        </ButtonLink>
+        <ButtonLink href={sectionHref("start")} variant="outline">
+          Ver por dónde empezar<Icon name="down" />
+        </ButtonLink>
       </div>
     </div>
   </div>

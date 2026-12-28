@@ -1,7 +1,7 @@
 export type ButtonVariant = "primary" | "dark" | "outline";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-center text-base font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.98] active:duration-75 motion-reduce:active:scale-100";
+  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-center text-base font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.98] active:duration-75 motion-reduce:active:scale-100";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-ember text-ink hover:bg-ember-bright",

@@ -1,27 +1,32 @@
 ---
 import ContactForm from "@/components/islands/ContactForm";
+import Relief from "@/components/decor/Relief.astro";
+import IconTile from "@/components/ui/IconTile";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { sectionIds } from "@/config/site";
 
 const useful = [
-  "A qué se dedica la empresa y en qué país opera.",
-  "Qué quiere resolver y desde cuándo ocurre.",
-  "Qué ha intentado hasta ahora.",
-];
+  { icon: "company", text: "A qué se dedica la empresa y en qué país opera." },
+  { icon: "goal", text: "Qué quiere resolver y desde cuándo ocurre." },
+  { icon: "history", text: "Qué ha intentado hasta ahora." },
+] as const;
 ---
 
-<Section id={sectionIds.contact} labelledby="contact-title" tone="ember">
+<Section id={sectionIds.contact} labelledby="contact-title" tone="ember" swell={5}>
+  <Relief slot="backdrop" seed={4} layers={5} class="top-[10rem]" />
   <div class="shell section-space grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
     <div>
       <SectionHeading id="contact-title" title="Cuéntenos qué quiere resolver" />
       <p class="mt-8 text-lead font-semibold">Ayuda mucho que nos diga:</p>
-      <ul class="mt-4 list-disc space-y-3 pl-5 text-lead">
-        {useful.map((item) => <li class="pl-1">{item}</li>)}
+      <ul class="mt-6 space-y-5 text-lead">
+        {useful.map(({ icon, text }) => (
+          <li class="flex items-center gap-4"><IconTile name={icon} tone="ember" />{text}</li>
+        ))}
       </ul>
     </div>
 
-    <div class="rounded-xl bg-foam p-6 md:p-10">
+    <div class="rounded-2xl bg-foam p-6 shadow-[0_32px_60px_-24px_rgb(90_30_0/0.6)] md:p-10">
       <ContactForm client:visible />
     </div>
   </div>

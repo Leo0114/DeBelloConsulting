@@ -1,4 +1,5 @@
 ---
+import Icon from "@/components/ui/Icon";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import Wordmark from "@/components/ui/Wordmark.astro";
 import { contactLink, loginLink, mainNav } from "@/data/navigation";
@@ -29,9 +30,9 @@ import MobileMenu from "./MobileMenu.astro";
     <div class="hidden items-center gap-[clamp(1rem,2vw,1.5rem)] whitespace-nowrap lg:flex">
       <a
         href={loginLink.href}
-        class="py-2 text-[0.9375rem] font-medium decoration-2 underline-offset-6 hover:underline"
+        class="inline-flex items-center gap-2 py-2 text-[0.9375rem] font-medium decoration-2 underline-offset-6 hover:underline"
       >
-        {loginLink.label}
+        <Icon name={loginLink.icon} className="size-4.5" />{loginLink.label}
       </a>
       <ButtonLink href={contactLink.href} variant="dark">
         {contactLink.label}

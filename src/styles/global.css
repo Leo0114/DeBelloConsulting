@@ -104,6 +104,85 @@
 }
 
 /*
+ * Tono de sección: fondo, texto y los tres colores del relieve.
+ * Relief, ReliefSun y Swell solo leen estas variables.
+ */
+@layer components {
+  .tone {
+    --section-bg: var(--color-foam);
+    --section-fg: var(--color-ink);
+    --relief-fill: #eef3f0;
+    --relief-light: #ffffff;
+    --relief-shadow: rgb(15 42 43 / 0.09);
+    color: var(--section-fg);
+  }
+
+  .tone[data-tone="celadon"] {
+    --section-bg: var(--color-celadon);
+    --relief-fill: #c3d6cf;
+    --relief-light: #dae8e3;
+    --relief-shadow: rgb(15 42 43 / 0.16);
+  }
+
+  .tone[data-tone="ink"] {
+    --section-bg: var(--color-ink);
+    --section-fg: var(--color-foam);
+    --relief-fill: #123132;
+    --relief-light: #1f4343;
+    --relief-shadow: rgb(0 0 0 / 0.4);
+  }
+
+  .tone[data-tone="ember"] {
+    --section-bg: var(--color-ember);
+    --relief-fill: #f47a28;
+    --relief-light: #fa9350;
+    --relief-shadow: rgb(140 48 0 / 0.28);
+  }
+
+  .tone-surface {
+    background: var(--section-bg);
+  }
+
+  /* Pieza en relieve para los iconos: luz arriba, sombra abajo. */
+  .tile {
+    color: var(--color-ink);
+    background: linear-gradient(#ffffff, #e2ebe7);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgb(15 42 43 / 0.18),
+      0 8px 16px -6px rgb(15 42 43 / 0.28);
+  }
+
+  .tile[data-tone="dark"] {
+    color: var(--color-ember-bright);
+    background: linear-gradient(#24494a, #173839);
+    box-shadow:
+      inset 0 1px 0 #3d6665,
+      0 10px 18px -6px rgb(0 0 0 / 0.55);
+  }
+
+  .tile[data-tone="ember"] {
+    background: linear-gradient(var(--color-ember-bright), var(--color-ember));
+    box-shadow:
+      inset 0 1px 0 #ffb27d,
+      0 8px 16px -6px rgb(140 48 0 / 0.5);
+  }
+
+  /* Luz de atardecer en una esquina de los bloques oscuros. */
+  .dawn {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(
+        circle at 104% 108%,
+        rgb(242 113 28 / 0.85) 0,
+        rgb(242 113 28 / 0.34) 9rem,
+        transparent 20rem
+      ),
+      radial-gradient(circle at 0% 0%, #1f4c4c 0, transparent 26rem);
+  }
+}
+
+/*
  * Relevo entre secciones: la que sale se queda atrás mientras la siguiente
  * la cubre. Va por scroll del compositor, sin JavaScript. El ancla vive en el
  * contenedor, que no se transforma, para que los enlaces lleguen exactos.

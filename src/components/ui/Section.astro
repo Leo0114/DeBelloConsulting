@@ -1,24 +1,23 @@
 ---
+import Swell from "@/components/decor/Swell.astro";
+
 interface Props {
   id?: string;
   labelledby: string;
   tone: "foam" | "celadon" | "ink" | "ember";
   /** La sección se queda atrás mientras la siguiente la cubre. */
   handoff?: boolean;
+  /** Borde superior de oleaje; el número elige el dibujo. */
+  swell?: number;
 }
 
-const { id, labelledby, tone, handoff = false } = Astro.props;
-
-const tones: Record<Props["tone"], string> = {
-  foam: "bg-foam text-ink",
-  celadon: "bg-celadon text-ink",
-  ink: "bg-ink text-foam",
-  ember: "bg-ember text-ink",
-};
+const { id, labelledby, tone, handoff = false, swell } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={labelledby} class="relative">
-  <div class:list={[tones[tone], { handoff }]}>
-    <slot />
+<section id={id} aria-labelledby={labelledby} data-tone={tone} class="tone relative">
+  {swell !== undefined && <Swell seed={swell} />}
+  <div class:list={["tone-surface relative overflow-clip", { handoff }]}>
+    <slot name="backdrop" />
+    <div class="relative"><slot /></div>
   </div>
 </section>

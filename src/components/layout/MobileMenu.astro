@@ -1,4 +1,5 @@
 ---
+import Icon from "@/components/ui/Icon";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import { contactLink, loginLink, mainNav } from "@/data/navigation";
 
@@ -8,9 +9,10 @@ const menuId = "menu-principal";
 <button
   type="button"
   popovertarget={menuId}
-  class="-mr-3 min-h-11 px-3 text-base font-semibold lg:hidden"
+  aria-label="Abrir menú"
+  class="-mr-2.5 grid size-12 place-items-center rounded-lg lg:hidden"
 >
-  Menú
+  <Icon name="menu" className="size-7" />
 </button>
 
 <div
@@ -18,7 +20,7 @@ const menuId = "menu-principal";
   popover
   data-mobile-menu
   data-lenis-prevent
-  class="menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink text-foam lg:hidden"
+  class="menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto dawn text-foam lg:hidden"
 >
   <div class="shell flex min-h-full flex-col pb-8">
     <div class="flex h-18 items-center justify-end">
@@ -26,19 +28,20 @@ const menuId = "menu-principal";
         type="button"
         popovertarget={menuId}
         popovertargetaction="hide"
-        class="-mr-3 min-h-11 px-3 text-base font-semibold"
+        aria-label="Cerrar menú"
+        class="-mr-2.5 grid size-12 place-items-center rounded-lg"
       >
-        Cerrar
+        <Icon name="close" className="size-7" />
       </button>
     </div>
 
     <nav aria-label="Menú móvil" class="mt-8">
       <ul class="space-y-2">
         {
-          mainNav.map(({ label, href }) => (
+          mainNav.map(({ icon, label, href }) => (
             <li>
-              <a href={href} class="font-wide block py-3 text-subtitle">
-                {label}
+              <a href={href} class="flex items-center gap-4 py-3 font-wide text-subtitle">
+                <Icon name={icon} className="size-6 text-ember-bright" />{label}
               </a>
             </li>
           ))
@@ -47,8 +50,8 @@ const menuId = "menu-principal";
     </nav>
 
     <div class="mt-auto grid gap-3 pt-10">
-      <ButtonLink href={contactLink.href}>{contactLink.label}</ButtonLink>
-      <ButtonLink href={loginLink.href} variant="outline">{loginLink.label}</ButtonLink>
+      <ButtonLink href={contactLink.href}><Icon name={contactLink.icon} />{contactLink.label}</ButtonLink>
+      <ButtonLink href={loginLink.href} variant="outline"><Icon name={loginLink.icon} />{loginLink.label}</ButtonLink>
     </div>
   </div>
 </div>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { buttonStyles } from "@/components/ui/button-styles";
+import Icon from "@/components/ui/Icon";
 import { topics } from "@/data/topics";
 import { contactSchema, type ContactValues } from "@/schemas/contact";
 import { useContactTopic } from "@/stores/contact-topic";
@@ -28,23 +29,23 @@ export default function ContactForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="grid gap-6 md:grid-cols-2">
-      <Field id="contact-name" label="Nombre" error={errors.name?.message}>
+      <Field id="contact-name" label="Nombre" icon="person" error={errors.name?.message}>
         {(control) => <input {...control} {...register("name")} autoComplete="name" />}
       </Field>
 
-      <Field id="contact-company" label="Empresa" error={errors.company?.message}>
+      <Field id="contact-company" label="Empresa" icon="company" error={errors.company?.message}>
         {(control) => (
           <input {...control} {...register("company")} autoComplete="organization" />
         )}
       </Field>
 
-      <Field id="contact-email" label="Correo electrónico" error={errors.email?.message}>
+      <Field id="contact-email" label="Correo electrónico" icon="mail" error={errors.email?.message}>
         {(control) => (
           <input {...control} {...register("email")} type="email" autoComplete="email" />
         )}
       </Field>
 
-      <Field id="contact-topic" label="Tema" error={errors.topic?.message}>
+      <Field id="contact-topic" label="Tema" icon="tag" error={errors.topic?.message}>
         {(control) => (
           <select {...control} {...register("topic")}>
             {topics.map(({ id, label }) => (
@@ -57,7 +58,7 @@ export default function ContactForm() {
       </Field>
 
       <div className="md:col-span-2">
-        <Field id="contact-message" label="Qué quiere resolver" error={errors.message?.message}>
+        <Field id="contact-message" label="Qué quiere resolver" icon="message" error={errors.message?.message}>
           {(control) => (
             <textarea {...control} {...register("message")} rows={5} data-lenis-prevent />
           )}
@@ -66,6 +67,7 @@ export default function ContactForm() {
 
       <div className="md:col-span-2">
         <button type="submit" className={`${buttonStyles("dark")} w-full md:w-auto`}>
+          <Icon name="send" />
           Solicitar diagnóstico
         </button>
         <p role="status" className="mt-4 font-medium empty:hidden">

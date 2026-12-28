@@ -1,4 +1,7 @@
 ---
+import Relief from "@/components/decor/Relief.astro";
+import ReliefSun from "@/components/decor/ReliefSun.astro";
+import Icon from "@/components/ui/Icon";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { sectionIds } from "@/config/site";
@@ -6,26 +9,20 @@ import { faqItems } from "@/data/faq";
 ---
 
 <Section id={sectionIds.faq} labelledby="faq-title" tone="celadon" handoff>
-  <div class="shell section-space">
+  <Fragment slot="backdrop">
+    <ReliefSun class="right-[-8rem] bottom-44 hidden w-[46rem] lg:block" />
+    <Relief seed={6} layers={3} class="h-72" />
+  </Fragment>
+  <div class="shell section-space pb-44 lg:pb-64">
     <SectionHeading id="faq-title" title="Preguntas frecuentes" />
 
-    <div class="mt-10 max-w-4xl md:mt-14">
+    <div class="mt-10 lg:max-w-[58%] md:mt-14">
       {
         faqItems.map(({ question, answer }) => (
           <details name="faq" class="faq border-b border-ink/25 last:border-b-0">
             <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lead font-semibold">
               <h3>{question}</h3>
-              <svg
-                viewBox="0 0 20 20"
-                class="faq-icon mt-1 size-5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M3 10h14M10 3v14" />
-              </svg>
+              <Icon name="plus" className="faq-icon mt-0.5 size-6" />
             </summary>
             <p class="max-w-[66ch] pb-8 leading-relaxed">{answer}</p>
           </details>
@@ -44,11 +41,11 @@ import { faqItems } from "@/data/faq";
     display: none;
   }
 
-  .faq-icon {
+  .faq :global(.faq-icon) {
     transition: transform 300ms var(--ease-out-expo);
   }
 
-  .faq[open] .faq-icon {
+  .faq[open] :global(.faq-icon) {
     transform: rotate(45deg);
   }
 
@@ -65,7 +62,7 @@ import { faqItems } from "@/data/faq";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .faq-icon,
+    .faq :global(.faq-icon),
     .faq::details-content {
       transition: none;
     }

@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { buttonStyles } from "@/components/ui/button-styles";
+import Icon from "@/components/ui/Icon";
 import { loginSchema, type LoginValues } from "@/schemas/login";
 import { Field } from "./Field";
 
@@ -19,13 +20,13 @@ export default function LoginForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="grid gap-6">
-      <Field id="login-email" label="Correo electrónico" error={errors.email?.message}>
+      <Field id="login-email" label="Correo electrónico" icon="mail" error={errors.email?.message}>
         {(control) => (
           <input {...control} {...register("email")} type="email" autoComplete="username" />
         )}
       </Field>
 
-      <Field id="login-password" label="Contraseña" error={errors.password?.message}>
+      <Field id="login-password" label="Contraseña" icon="lock" error={errors.password?.message}>
         {(control) => (
           <input
             {...control}
@@ -37,6 +38,7 @@ export default function LoginForm() {
       </Field>
 
       <button type="submit" className={`${buttonStyles("dark")} w-full`}>
+        <Icon name="login" />
         Iniciar sesión
       </button>
 

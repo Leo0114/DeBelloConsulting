@@ -1,4 +1,6 @@
 ---
+import Icon from "@/components/ui/Icon";
+import ReliefSun from "@/components/decor/ReliefSun.astro";
 import Wordmark from "@/components/ui/Wordmark.astro";
 import { contactLink, loginLink, mainNav } from "@/data/navigation";
 
@@ -6,8 +8,9 @@ const links = [...mainNav, contactLink, loginLink];
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative bg-ink text-foam">
-  <div class="shell grid gap-12 py-16 md:grid-cols-[1fr_auto] md:py-20">
+<footer data-tone="ink" class="tone relative overflow-clip bg-ink">
+  <ReliefSun class="bottom-0 left-1/2 w-[44rem] max-w-none -translate-x-1/2 opacity-60 md:left-3/4" />
+  <div class="shell relative grid gap-12 pt-16 pb-40 md:grid-cols-[1fr_auto] md:pt-20">
     <div>
       <Wordmark />
       <p class="mt-4 max-w-[42ch] text-celadon">
@@ -18,10 +21,10 @@ const year = new Date().getFullYear();
     <nav aria-label="Pie de página">
       <ul class="grid gap-x-12 md:grid-cols-2">
         {
-          links.map(({ label, href }) => (
+          links.map(({ icon, label, href }) => (
             <li>
-              <a href={href} class="inline-block py-2 decoration-2 underline-offset-6 hover:underline">
-                {label}
+              <a href={href} class="inline-flex items-center gap-3 py-2 decoration-2 underline-offset-6 hover:underline">
+                <Icon name={icon} className="size-4.5 text-celadon" />{label}
               </a>
             </li>
           ))

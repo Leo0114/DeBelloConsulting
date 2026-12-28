@@ -1,12 +1,13 @@
 ---
+import Icon from "@/components/ui/Icon";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { goodFit, poorFit } from "@/data/fit";
 
 const groups = [
-  { title: "Tiene sentido hablar si", items: goodFit, class: "bg-celadon" },
-  { title: "No somos la opción correcta si", items: poorFit, class: "bg-ink text-foam" },
-];
+  { title: "Tiene sentido hablar si", items: goodFit, icon: "check", class: "bg-celadon" },
+  { title: "No somos la opción correcta si", items: poorFit, icon: "close", class: "dawn text-foam" },
+] as const;
 ---
 
 <Section labelledby="fit-title" tone="foam">
@@ -15,12 +16,14 @@ const groups = [
 
     <div class="mt-12 grid overflow-clip rounded-xl md:mt-16 md:grid-cols-2">
       {
-        groups.map(({ title, items, class: tone }) => (
+        groups.map(({ title, items, icon, class: tone }) => (
           <div class:list={["p-7 md:p-10 lg:p-14", tone]}>
             <h3 class="font-wide text-subtitle">{title}</h3>
             <ul class="mt-8 space-y-6">
               {items.map((item) => (
-                <li class="max-w-[42ch] text-lead">{item}</li>
+                <li class="flex max-w-[44ch] gap-4 text-lead">
+                  <Icon name={icon} className="mt-1 size-6" />{item}
+                </li>
               ))}
             </ul>
           </div>

@@ -1,0 +1,32 @@
+---
+/** Borde de oleaje: la sección sube sobre la anterior en tres capas. */
+import { WAVE_WIDTH, wavePath } from "@/lib/waves";
+
+interface Props {
+  seed?: number;
+}
+
+const { seed = 1 } = Astro.props;
+const HEIGHT = 120;
+const layers = [
+  { path: wavePath(seed, 26, HEIGHT), y: 0, opacity: 0.3 },
+  { path: wavePath(seed + 1.7, 24, HEIGHT), y: 30, opacity: 0.55 },
+  { path: wavePath(seed + 3.1, 20, HEIGHT), y: 66, opacity: 1 },
+];
+---
+
+<div
+  class="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-20 overflow-clip md:h-28"
+  aria-hidden="true"
+>
+  <svg
+    class="absolute left-1/2 h-full w-[max(100%,64rem)] -translate-x-1/2"
+    viewBox={`0 0 ${WAVE_WIDTH} ${HEIGHT}`}
+    preserveAspectRatio="none"
+    fill="var(--section-bg)"
+  >
+    {layers.map(({ path, y, opacity }) => (
+      <path d={path} transform={`translate(0 ${y})`} opacity={opacity} />
+    ))}
+  </svg>
+</div>

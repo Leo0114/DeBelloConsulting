@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import workspace from "@/assets/images/full.avif";
+import Relief from "@/components/decor/Relief.astro";
+import IconTile from "@/components/ui/IconTile";
 import Section from "@/components/ui/Section.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { sectionIds } from "@/config/site";
@@ -8,7 +10,8 @@ import { aiUseCases } from "@/data/ai";
 import TradingBot from "./TradingBot.astro";
 ---
 
-<Section id={sectionIds.ai} labelledby="ai-title" tone="ink">
+<Section id={sectionIds.ai} labelledby="ai-title" tone="ink" swell={4}>
+  <Relief slot="backdrop" seed={2} layers={5} fade class="top-[18rem] h-[60rem]" />
   <div class="shell section-space">
     <div class="grid gap-14 lg:grid-cols-[7fr_5fr] lg:gap-20">
       <div>
@@ -18,15 +21,18 @@ import TradingBot from "./TradingBot.astro";
           lead="Primero entendemos el proceso y después elegimos la herramienta. Si una tarea no mejora con IA, se lo decimos."
         />
 
-        <ul class="mt-14 space-y-12 lg:ml-[14%]">
+        <ul class="mt-14 space-y-12">
           {
-            aiUseCases.map(({ name, description, example }) => (
-              <li>
+            aiUseCases.map(({ icon, name, description, example }) => (
+              <li class="flex gap-5 md:gap-7">
+                <IconTile name={icon} tone="dark" />
+                <div>
                 <h3 class="font-wide text-subtitle">{name}</h3>
                 <p class="mt-3 max-w-[52ch] text-celadon">{description}</p>
                 <p class="mt-3 max-w-[52ch]">
                   <span class="font-semibold">Por ejemplo:</span> {example}
                 </p>
+                </div>
               </li>
             ))
           }

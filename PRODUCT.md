@@ -27,7 +27,7 @@ Landing de De Bello Consulting. Éxito: que una empresa solicite un diagnóstico
 - Nombre: De Bello Consulting. Aún no hay logo.
 - Español neutro para Latinoamérica, trato de usted.
 - Debe generar confianza y no parecer genérica.
-- Referencias de estructura: kpginc.com y tododecripto.com/alpha. No copiar.
+- Referencias de estructura: kpginc.com y tododecripto.com/alpha. De efecto visual: optimmkt.com. No copiar.
 - Usar las cuatro fotos de `src/assets/images`.
 
 ## Evidence on Hand

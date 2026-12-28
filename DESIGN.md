@@ -22,7 +22,21 @@ Archivo variable, autoalojada. Titulares con `font-wide` (ancho 118 %); texto en
 
 - Una sola animación de entrada: la foto se abre desde el horizonte.
 - Relevo entre secciones con `.handoff` (scroll del compositor) y scroll suave con Lenis.
+- Las capas del relieve se deslizan a distinto ritmo con el scroll.
 - Todo se desactiva con `prefers-reduced-motion`.
+
+## Relieve
+
+Olas en capas, como papel recortado: luz en la cresta y sombra suave debajo. Es la textura de la marca.
+
+- `Relief`: fondo de una sección. `Swell`: borde de oleaje entre secciones clave. `ReliefSun`: el símbolo, un sol a medio salir.
+- Los colores salen del `data-tone` de la sección; no se escriben en el componente.
+- `.dawn`: luz de atardecer en la esquina de los bloques oscuros. `.tile`: pieza en relieve para iconos.
+- No todas las secciones llevan relieve: el bloque del bot y «para quién sí» descansan.
+
+## Iconos
+
+Lucide, trazo 1.75, siempre a través de `Icon` o `IconTile`. Son decorativos: nunca sustituyen al texto.
 
 ## Evitar
 

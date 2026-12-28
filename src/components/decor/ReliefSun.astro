@@ -1,0 +1,35 @@
+---
+/** El símbolo de la marca, un sol a medio salir, en capas de relieve. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const radii = [300, 232, 164, 96];
+---
+
+<svg
+  viewBox="0 0 640 330"
+  class:list={["sun pointer-events-none absolute", className]}
+  aria-hidden="true"
+>
+  {radii.map((r) => <path d={`M${320 - r} 330a${r} ${r} 0 0 1 ${r * 2} 0z`} />)}
+</svg>
+
+<style>
+  .sun {
+    overflow: visible;
+  }
+
+  .sun path {
+    fill: var(--relief-fill);
+    stroke: var(--relief-light);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 -8px 12px var(--relief-shadow));
+  }
+
+  .sun path:last-child {
+    fill: var(--color-ember);
+    stroke: var(--color-ember-bright);
+  }
+</style>

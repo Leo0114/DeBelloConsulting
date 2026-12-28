@@ -1,6 +1,8 @@
+import type { IconName } from "@/components/ui/Icon";
 import type { TopicId } from "./topics";
 
 export interface StartingPoint {
+  icon: IconName;
   id: string;
   situation: string;
   answer: string;
@@ -12,6 +14,7 @@ export interface StartingPoint {
 export const startingPoints: StartingPoint[] = [
   {
     id: "margen",
+    icon: "percent",
     situation: "Vendemos más, pero ganamos lo mismo",
     answer: "Empezaríamos por una auditoría de rentabilidad",
     reason:
@@ -25,6 +28,7 @@ export const startingPoints: StartingPoint[] = [
   },
   {
     id: "dependencia",
+    icon: "person",
     situation: "Todo pasa por una sola persona",
     answer: "Empezaríamos por repartir las decisiones",
     reason:
@@ -38,6 +42,7 @@ export const startingPoints: StartingPoint[] = [
   },
   {
     id: "manual",
+    icon: "repeat",
     situation: "El equipo repite las mismas tareas a mano",
     answer: "Empezaríamos por un proceso que valga la pena automatizar",
     reason:
@@ -51,6 +56,7 @@ export const startingPoints: StartingPoint[] = [
   },
   {
     id: "datos",
+    icon: "chart",
     situation: "Tenemos datos, pero decidimos por intuición",
     answer: "Empezaríamos por un tablero de pocas cifras",
     reason:
@@ -64,6 +70,7 @@ export const startingPoints: StartingPoint[] = [
   },
   {
     id: "crecer",
+    icon: "signpost",
     situation: "Queremos crecer y no sabemos hacia dónde",
     answer: "Empezaríamos por comparar las opciones con números",
     reason:

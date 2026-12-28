@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Icon, { type IconName } from "@/components/ui/Icon";
 
 interface ControlProps {
   id: string;
@@ -10,6 +11,7 @@ interface ControlProps {
 interface FieldProps {
   id: string;
   label: string;
+  icon: IconName;
   error?: string;
   children: (control: ControlProps) => ReactNode;
 }
@@ -18,12 +20,13 @@ const controlStyles =
   "mt-2 block w-full min-h-12 rounded-lg border border-ink-soft bg-white px-4 py-3 text-base text-ink caret-ember focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-ink aria-invalid:border-danger";
 
 /** Etiqueta, control y error. El control se recibe como función para no atarse a un tipo. */
-export function Field({ id, label, error, children }: FieldProps) {
+export function Field({ id, label, icon, error, children }: FieldProps) {
   const errorId = `${id}-error`;
 
   return (
     <div>
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className="flex items-center gap-2 font-semibold">
+        <Icon name={icon} className="size-4.5" />
         {label}
       </label>
       {children({
